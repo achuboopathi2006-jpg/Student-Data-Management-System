@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Management System</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+    <header class="app-header">
+        <h1>🎓 Student Management System</h1>
+        <p>Add, update, delete and track student records &mdash; ranks update automatically.</p>
+    </header>
+
+    <section class="card form-card">
+        <h2 id="formTitle">Add New Student</h2>
+        <form id="studentForm">
+            <input type="hidden" id="studentId">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" placeholder="e.g. Priya Sharma" required maxlength="100">
+                </div>
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" placeholder="e.g. 17" min="1" max="120" required>
+                </div>
+                <div class="form-group">
+                    <label for="marks">Marks (0-100)</label>
+                    <input type="number" id="marks" placeholder="e.g. 88.5" min="0" max="100" step="0.01" required>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" id="submitBtn" class="btn btn-primary">Add Student</button>
+                <button type="button" id="cancelBtn" class="btn btn-secondary" hidden>Cancel</button>
+            </div>
+        </form>
+        <p id="formMessage" class="form-message"></p>
+    </section>
+
+    <section class="card table-card">
+        <div class="table-header">
+            <h2>Student Records</h2>
+            <div class="table-tools">
+                <input type="text" id="searchInput" placeholder="🔍 Search by name...">
+                <button id="refreshBtn" class="btn btn-outline">Refresh</button>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table id="studentTable">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Marks</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTableBody">
+                    <!-- Rows injected by JS -->
+                </tbody>
+            </table>
+            <p id="emptyState" class="empty-state" hidden>No students found. Add one above!</p>
+            <p id="loadingState" class="loading-state">Loading students...</p>
+        </div>
+    </section>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
